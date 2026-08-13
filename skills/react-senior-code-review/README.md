@@ -33,7 +33,7 @@ From the repository root:
 node bin/install.js --codex
 ```
 
-Then in Claude Code:
+Then invoke it in Codex or Claude Code:
 
 ```
 /react-senior-code-review src/features/checkout

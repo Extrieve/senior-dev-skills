@@ -21,9 +21,9 @@ skill and shares the review skill's self-contained principles catalog.
 /react-senior-interview multiple-choice  # recognition-mode fallback
 ```
 
-From the repository root, `node bin/install.js --codex` links this skill and the
-paired review skill into Codex. The upstream Claude target remains the installer
-default.
+From the repository root, `node bin/install.js --codex` links both skills into
+Codex; `node bin/install.js` links them into Claude Code. The skill behavior and
+knowledge catalog are identical in either agent.
 
 The default is 10 active-recall questions. Answer with the exact result or
 decision, the governing rule, an optional trace, and confidence. Each response is

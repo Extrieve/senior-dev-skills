@@ -34,7 +34,7 @@ Restart the agent or open a new session to pick up the skills.
 
 > Need Claude Code? Get it at [claude.com/code](https://claude.com/code).
 
-## How to use in Claude Code
+## How to use
 
 Invoke a skill by name, with an optional argument:
 
@@ -53,7 +53,7 @@ Invoke a skill by name, with an optional argument:
 | [`react-senior-code-review`](./skills/react-senior-code-review) | Review React architecture and JavaScript runtime behavior like a Senior. | `/react-senior-code-review <path>` |
 | [`react-senior-interview`](./skills/react-senior-interview) | Active-recall React and JavaScript interview practice with recovery drills. | `/react-senior-interview [topic]` |
 
-These skills are like having a Senior Engineer by your side, pointing out things you might have missed. They leverage Software Fundamentals, Design Patterns, and Senior Mental Models — together with the power of Claude Code — to push your code toward **production readiness**, prep you with **real interview questions**, and ground every call in deep **domain knowledge and fundamentals**. Keep in mind they are:
+These skills are like having a Senior Engineer by your side, pointing out things you might have missed. They leverage Software Fundamentals, Design Patterns, and Senior Mental Models — together with your coding agent — to push your code toward **production readiness**, prep you with **real interview questions**, and ground every call in deep **domain knowledge and fundamentals**. Keep in mind they are:
 
 - **Highly opinionated.** Biased toward what holds up in production — the wisdom a senior reviewer brings, not a neutral checklist.
 - **Anti-`useEffect`.** Reach for derived state first, then event handlers, then render-time computation. Effects are the last resort.
