@@ -2,7 +2,7 @@
 
 <img src="./cover.webp" alt="A senior wizard in sunglasses — TheSeniorDev" width="320" align="right" />
 
-**Coding agent skills to think like a Senior Engineer.**
+**Coding agent skills to think—and practice—like a Senior Frontend Engineer.**
 
 By [TheSeniorDev](https://theseniordev.com/) · MIT-licensed · Contributions welcome
 
@@ -10,20 +10,27 @@ By [TheSeniorDev](https://theseniordev.com/) · MIT-licensed · Contributions we
 
 ---
 
-## Install
+## Install this fork
 
 ```bash
-npx skills@latest add the-senior-dev/senior-dev-skills
+npx skills@latest add Extrieve/senior-dev-skills
+
+# Or from a local clone:
+node bin/install.js --codex   # Codex
+node bin/install.js           # Claude Code
 ```
 
-Or with Claude Code's native plugin marketplace:
+The installer symlinks both skill folders, so later pulls or edits are immediately
+reflected. Use `--force` only when replacing an existing installation.
+
+Or add the cloned repository as a local Claude Code marketplace:
 
 ```
-/plugin marketplace add the-senior-dev/senior-dev-skills
+/plugin marketplace add Extrieve/senior-dev-skills
 /plugin install senior-dev-skills@senior-dev-skills
 ```
 
-Restart Claude Code (or open a new session) to pick up the new skills.
+Restart the agent or open a new session to pick up the skills.
 
 > Need Claude Code? Get it at [claude.com/code](https://claude.com/code).
 
@@ -33,17 +40,18 @@ Invoke a skill by name, with an optional argument:
 
 ```
 /react-senior-code-review src/features/checkout   # review a feature
-/react-senior-interview state                       # quiz yourself on state & data flow
+/react-senior-interview javascript                  # active-recall JavaScript diagnostic
+/react-senior-interview implementation              # blank-editor fluency drill
 ```
 
-`react-senior-code-review` takes a path to the feature you want reviewed; `react-senior-interview` takes an optional topic (or none, for a broad interview).
+`react-senior-code-review` takes a path to the feature you want reviewed. `react-senior-interview` accepts React, JavaScript runtime, async/Promises, browser, performance, patterns, TypeScript-boundary, and implementation-fluency scopes.
 
 ## What's inside
 
 | Skill | What it does | Invoke |
 |---|---|---|
-| [`react-senior-code-review`](./skills/react-senior-code-review) | Review React code like a Senior. | `/react-senior-code-review <path>` |
-| [`react-senior-interview`](./skills/react-senior-interview) | Senior level React interview practice. | `/react-senior-interview [topic]` |
+| [`react-senior-code-review`](./skills/react-senior-code-review) | Review React architecture and JavaScript runtime behavior like a Senior. | `/react-senior-code-review <path>` |
+| [`react-senior-interview`](./skills/react-senior-interview) | Active-recall React and JavaScript interview practice with recovery drills. | `/react-senior-interview [topic]` |
 
 These skills are like having a Senior Engineer by your side, pointing out things you might have missed. They leverage Software Fundamentals, Design Patterns, and Senior Mental Models — together with the power of Claude Code — to push your code toward **production readiness**, prep you with **real interview questions**, and ground every call in deep **domain knowledge and fundamentals**. Keep in mind they are:
 
@@ -54,7 +62,9 @@ These skills are like having a Senior Engineer by your side, pointing out things
 - **Colocate, then share.** Code used by one feature stays in that feature; promote it to `shared/` only when a second feature actually needs it.
 - **Name the pattern.** Custom hook? Compound components? HOC? Render prop? State machine? Optimistic update? If a known pattern fits the fix, it gets named.
 
-Both skills run on the same rules catalog — one file per dimension, plus Rules of Hooks, the patterns playbook, the severity rubric, and curated docs. The canonical copy lives in [`skills/react-senior-code-review/references/`](./skills/react-senior-code-review/references) (indexed by [`principles.md`](./skills/react-senior-code-review/principles.md)); `react-senior-interview` carries a **synced copy** so each skill installs and runs independently. Edit the canonical files, then run `scripts/sync-references.sh`.
+Both skills run on the same rules catalog — one file per dimension, plus JavaScript runtime fundamentals, Rules of Hooks, the patterns playbook, the severity rubric, and curated docs. The canonical copy lives in [`skills/react-senior-code-review/references/`](./skills/react-senior-code-review/references) (indexed by [`principles.md`](./skills/react-senior-code-review/principles.md)); `react-senior-interview` carries a **synced copy** so each skill installs and runs independently. Edit the canonical files, then run `scripts/sync-references.sh`.
+
+The interview defaults to active recall instead of recognition: state the exact result, name the governing rule, trace only when useful, then receive a score and targeted correction. Missed principles enter a recovery queue and the final report produces an error ledger plus one-day/two-day retest plan. Multiple choice remains available as an explicit fallback.
 
 ## Roadmap
 

@@ -4,9 +4,19 @@ const path = require('path');
 const os = require('os');
 
 const SKILLS = ['react-senior-interview', 'react-senior-code-review'];
-const TARGET_DIR = path.join(os.homedir(), '.claude', 'skills');
 const SOURCE_DIR = path.resolve(__dirname, '..', 'skills');
 const force = process.argv.includes('--force');
+const codex = process.argv.includes('--codex');
+const targetFlag = process.argv.indexOf('--target');
+
+if (targetFlag !== -1 && !process.argv[targetFlag + 1]) {
+  console.error('Missing directory after --target.');
+  process.exit(2);
+}
+
+const TARGET_DIR = targetFlag === -1
+  ? path.join(os.homedir(), codex ? '.codex' : '.claude', 'skills')
+  : path.resolve(process.argv[targetFlag + 1]);
 
 // Create the target directory if it doesn't exist
 fs.mkdirSync(TARGET_DIR, { recursive: true });
@@ -46,11 +56,12 @@ for (const skill of SKILLS) {
   }
 
   if (existing) fs.rmSync(dst, { recursive: true, force: true });
-  fs.symlinkSync(src, dst, 'dir');
+  fs.symlinkSync(src, dst, process.platform === 'win32' ? 'junction' : 'dir');
   console.log(`  ✓  ${skill}  →  ${src}`);
   installed++;
 }
 
 console.log(`\nInstalled ${installed}, skipped ${skipped}.`);
+console.log(`Target: ${TARGET_DIR}`);
 console.log(`Skills are symlinked, so a 'git pull' in this repo keeps them up to date.`);
-console.log(`Restart Claude Code (or open a new session) to pick up the new skills.`);
+console.log(`Restart ${codex ? 'Codex' : 'Claude Code'} (or open a new session) to pick up the new skills.`);

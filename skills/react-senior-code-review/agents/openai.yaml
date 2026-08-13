@@ -1,0 +1,7 @@
+interface:
+  display_name: "Senior Frontend Code Review"
+  short_description: "Review React architecture and runtime behavior"
+  default_prompt: "Use $react-senior-code-review to audit this frontend feature and prioritize actionable findings."
+
+policy:
+  allow_implicit_invocation: true

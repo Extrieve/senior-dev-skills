@@ -1,4 +1,4 @@
-# React Senior Review — Principles (Index)
+# Frontend Senior Review — Principles (Index)
 
 The Senior rules and patterns catalog, split into focused references under [`references/`](./references/). This file is the **router**: it says which file holds what. The rules themselves live in the linked files — don't paraphrase from this index.
 
@@ -9,7 +9,7 @@ Read by:
 - **`react-senior-code-review`** — for code reviews (find violations, propose fixes).
 - **`react-senior-interview`** — for self-assessment quizzes (turn principles into MCQs).
 
-Edit a file under `references/` to update both skills in lockstep. The skills' `SKILL.md` files hold *process* (how to run a review / interview); the files below hold *principles* (what is true about good React architecture).
+Edit a file under `references/` to update both skills in lockstep. The skills' `SKILL.md` files hold *process* (how to run a review / interview); the files below hold *principles* (what is true about good frontend architecture and runtime behavior).
 
 ## How to load
 
@@ -26,6 +26,7 @@ Edit a file under `references/` to update both skills in lockstep. The skills' `
 | **C. Performance & rendering** | [references/performance.md](./references/performance.md) | re-render scope, memo/useMemo/useCallback discipline, Suspense, code splitting, virtualization, waterfalls, bundle |
 | **D. Types, forms, testability, a11y** | [references/types-forms-a11y.md](./references/types-forms-a11y.md) | boundary typing, RHF/Zod, test seams, semantic HTML, focus, WCAG |
 | **E. Styling architecture & motion** | [references/styling-motion.md](./references/styling-motion.md) | design tokens, inline-style discipline, compositor-thread animation, reduced motion, scoped selectors |
+| **F. JavaScript runtime fundamentals** | [references/javascript-fundamentals.md](./references/javascript-fundamentals.md) | scheduling, closures, `this`, values, identity, collections, promises, cancellation, events, resources, implementation fluency |
 | **Patterns Playbook** | [references/patterns-playbook.md](./references/patterns-playbook.md) | when each named React pattern earns its keep |
 | **Severity rubric** | [references/severity-rubric.md](./references/severity-rubric.md) | CRITICAL → NIT definitions and caps (used by `react-senior-code-review`) |
 | **References** | [references/react-docs.md](./references/react-docs.md) | curated links to react.dev, TanStack Query, WCAG, web.dev, Next.js |

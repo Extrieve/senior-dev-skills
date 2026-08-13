@@ -4,30 +4,33 @@
 
 **Senior eyes on your feature, on demand.**
 
-An opinionated Claude Code skill that reviews a React feature's **architecture** — not its lint, not its tests, not its pixels — and returns prioritized findings with concrete fixes. Built by [TheSeniorDev](https://theseniordev.com/).
+An opinionated skill that reviews a React feature's **architecture and JavaScript runtime behavior** — not its lint, not its test coverage, not its pixels — and returns prioritized findings with concrete fixes. Built from [TheSeniorDev](https://theseniordev.com/)'s review workflow.
 
 <br clear="right" />
 
-## What it reviews (five dimensions)
+## What it reviews (six dimensions)
 
 1. **Structure & boundaries** — composition, feature seams, colocation vs centralization, public APIs, component length, one-component-per-file, pure helpers hoisted out of render, early returns, readability over cleverness.
 2. **State & data flow** — Rules of Hooks, essential-vs-derived state, state locality (push state down), SRP per state slice, server vs client state, effect misuse, URL-as-state.
 3. **Performance & rendering** — re-render scope, `useMemo` / `useCallback` / `memo` discipline (cargo-cult is flagged, never added), Suspense, code splitting, waterfalls.
 4. **Types, forms, testability, a11y** — boundary types, RHF/Zod patterns, test seams, semantic HTML, focus management, WCAG 2.2.
 5. **Styling architecture & motion** — design tokens (no magic values), inline-`style` discipline, CSS-first animations (compositor thread, not main thread), `transform`/`opacity` only for high-frequency motion, `prefers-reduced-motion`, no global selectors leaking out of features.
+6. **JavaScript runtime fundamentals** — event-loop and main-thread behavior, closures, identity and mutation, collections, Promise chains, concurrency and cancellation, event lifecycle, bounded resources, and React transfer.
 
 Plus a **Patterns Playbook** that names the right React pattern when one fits — custom hook, compound components, headless, render prop, HOC, state machine, optimistic update, server components, polymorphic, and more — with a "when it earns its keep / when not to reach for it" matrix.
 
 ## What it does not review
 
-Pixel polish, naming bikesheds, formatting, test coverage, absence of a specific library, or speculative future-proofing.
+Pixel polish, naming bikesheds, formatting, test coverage, JavaScript trivia, theoretical micro-optimizations, absence of a specific library, or speculative future-proofing.
 
 ## Install
 
-This skill ships in the [`senior-dev-skills`](https://github.com/the-senior-dev/senior-dev-skills) repo and is **self-contained** — it owns the canonical rules catalog (`references/`, indexed by `principles.md`; the paired `react-senior-interview` skill carries a synced copy).
+This skill is **self-contained** — it owns the canonical rules catalog (`references/`, indexed by `principles.md`; the paired `react-senior-interview` skill carries a synced copy).
+
+From the repository root:
 
 ```bash
-npx skills@latest add the-senior-dev/senior-dev-skills
+node bin/install.js --codex
 ```
 
 Then in Claude Code:

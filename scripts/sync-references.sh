@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sync the canonical knowledge catalog from react-senior-code-review into react-senior-interview
+# Sync the canonical React + JavaScript knowledge catalog from react-senior-code-review into react-senior-interview
 # so both skills install and run independently.
 #
 # Canonical source: skills/react-senior-code-review/{principles.md,references/}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Senior Frontend Interview"
+  short_description: "Adaptive React and JavaScript study drills"
+  default_prompt: "Use $react-senior-interview to run a senior-level JavaScript and React diagnostic with active recall."
+
+policy:
+  allow_implicit_invocation: true

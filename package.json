@@ -1,8 +1,8 @@
 {
-    "name": "@theseniordev/skills",
-    "version": "1.4.0",
-    "description": "Senior-level Claude Code skills by theSeniorDev",
-    "publishConfig": { "access": "public" },
+    "name": "senior-dev-skills-js-fork",
+    "version": "1.5.0-js.1",
+    "description": "Senior frontend review and active-recall interview skills with JavaScript runtime fundamentals",
+    "private": true,
     "bin": {
       "theseniordev-skills": "bin/install.js"
     },
@@ -13,11 +13,11 @@
       "README.md",
       "LICENSE"
     ],
-    "keywords": ["claude", "claude-code", "skills", "react", "interview"],
+    "keywords": ["claude", "claude-code", "codex", "skills", "react", "javascript", "interview", "active-recall"],
     "license": "MIT",
-    "homepage": "https://github.com/the-senior-dev/senior-dev-skills",
+    "homepage": "https://github.com/Extrieve/senior-dev-skills",
     "repository": {
       "type": "git",
-      "url": "git+https://github.com/the-senior-dev/senior-dev-skills.git"
+      "url": "git+https://github.com/Extrieve/senior-dev-skills.git"
     }
   }

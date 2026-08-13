@@ -1,11 +1,11 @@
 {
   "name": "senior-dev-skills",
-  "description": "Senior-level Claude Code skills by theSeniorDev",
-  "version": "1.4.0",
+  "description": "Senior frontend review and interview skills with JavaScript runtime fundamentals",
+  "version": "1.5.0-js.1",
   "author": {
     "name": "theSeniorDev"
   },
   "homepage": "https://theseniordev.com",
-  "repository": "https://github.com/the-senior-dev/senior-dev-skills",
+  "repository": "https://github.com/Extrieve/senior-dev-skills",
   "license": "MIT"
 }

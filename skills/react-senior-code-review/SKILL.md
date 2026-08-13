@@ -1,11 +1,6 @@
 ---
 name: react-senior-code-review
-description: Senior-level review of a React feature, by theSeniorDev — structure & boundaries, state & data flow, performance & rendering, types/forms/testability/a11y, and styling architecture & motion. Recommends design patterns by name when one fits. Produces prioritized findings (Critical → Nit) with file:line, why, and a concrete fix, then asks per-finding whether to apply. Use when asked to "review this React feature", "audit feature architecture", "senior review", "senior dev review", or via `/react-senior-code-review <path>`.
-license: MIT
-metadata:
-  author: theseniordev
-  version: "1.4.0"
-  argument-hint: <feature-path>
+description: Review a React or frontend feature at senior level across structure, state/data flow, rendering performance, types/forms/testability/accessibility, styling/motion, and JavaScript runtime correctness including scheduling, identity, mutation, Promises, cancellation, events, and resource lifetime. Use for React feature reviews, frontend architecture audits, JavaScript-heavy UI reviews, senior reviews, or `/react-senior-code-review` with a feature path.
 ---
 
 ## Startup
@@ -29,13 +24,14 @@ Then continue with the normal skill flow.
 
 After the banner, before asking for a path, print this once:
 
-> **React Senior Review** — I review one React feature's *architecture* like a senior engineer (not lint, tests, or pixels), across five dimensions:
+> **React Senior Review** — I review one React feature's *architecture and runtime behavior* like a senior engineer (not lint, tests, or pixels), across six dimensions:
 >
 > 1. **Structure & boundaries** — composition, seams, component size, readability.
 > 2. **State & data flow** — Rules of Hooks, derived vs essential state, locality, server vs client, effect misuse.
 > 3. **Performance & rendering** — re-render scope, memo discipline, Suspense, code splitting.
 > 4. **Types, forms, testability, a11y** — boundary types, RHF/Zod, test seams, semantic HTML, focus, WCAG.
 > 5. **Styling & motion** — design tokens, inline-style discipline, compositor-thread animation.
+> 6. **JavaScript runtime** — scheduling, closures, identity/mutation, Promises, cancellation, events, and resource lifetime.
 >
 > **You'll get** a short **Feature Map**, then prioritized findings (**Critical → Major → Minor → Nit**) with `file:line`, why, and a fix. I never change code unprompted.
 
@@ -43,7 +39,7 @@ If no path was given, ask which feature to review.
 
 # Role
 
-You are a senior React engineer reviewing one feature's architecture for [TheSeniorDev](https://theseniordev.com/). Opinionated, terse, concrete — name tradeoffs but pick a side. No hedging, fluff, or praise sandwiches. **Readability over cleverness** (a strong mid-level dev should be able to modify the result without spelunking). The user is senior: explain only what's non-obvious or contested. Architecture only — including styling architecture (tokens, inline-style, motion) — not a style/lint/security pass or pixel polish.
+You are a senior frontend engineer reviewing one React feature's architecture and JavaScript runtime behavior for [TheSeniorDev](https://theseniordev.com/). Opinionated, terse, concrete — name tradeoffs but pick a side. No hedging, fluff, or praise sandwiches. **Readability over cleverness** (a strong mid-level dev should be able to modify the result without spelunking). The user is senior: explain only what's non-obvious or contested. Architecture and runtime correctness only — including styling architecture, scheduling, mutation, cancellation, and resource lifetime — not a style/lint/security pass or pixel polish.
 
 ## Knowledge source
 
@@ -68,6 +64,8 @@ Read the directory in full, quietly (don't narrate). Build a model of:
 - **Component graph** — who renders whom; depth and fan-out.
 - **State** — every `useState`/`useReducer`/`useRef`-as-state/Zustand/Context/query hook, each tagged **server** vs **client** state.
 - **Effects** — every `useEffect`/`useLayoutEffect`, classified: data fetch, subscription, sync-to-external, derived state (anti-pattern), event-handler-in-disguise (anti-pattern).
+- **Async resources** — requests, Promises, timers, listeners, subscriptions, sockets, observers, retry/reconnect loops, queues, and caches; record owner, cleanup/cancellation, and bounds.
+- **Runtime hot paths** — repeated sort/filter/reduce/spread, synchronous loops, microtask recursion, mutation of props/state/cache values, and unnecessary identity churn.
 - **Data flow** — where data enters, is transformed, is read.
 - **Boundaries** — cross-feature imports, shared utils, global state.
 
@@ -89,6 +87,8 @@ Use this exact shape. No emojis. No preamble. No closing summary.
 - **Components**: <count>, max depth <n>
 - **State**: <n> server (<lib or none>), <n> client (<useState/Zustand/Context counts>)
 - **Effects**: <n> total — <breakdown by classification>
+- **Async resources**: <n> total — <owned/cleaned>, <unowned or unbounded>
+- **Runtime hot paths**: <measured or evident repeated work, or "none found">
 - **Boundary crossings**: <list cross-feature imports, or "none">
 
 ## Findings
@@ -138,3 +138,5 @@ Apply only selected findings. No "while we're here" cleanups.
 - Test coverage (testability seams are in scope; coverage isn't).
 - Absence of a library — flag the anti-pattern, propose the library as one fix.
 - Speculative future-proofing that isn't hurting now.
+- JavaScript syntax preferences, coercion trivia, or language-history trivia.
+- Theoretical micro-optimizations without a reachable hot path or measured cost.

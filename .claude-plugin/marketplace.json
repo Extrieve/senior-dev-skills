@@ -1,16 +1,14 @@
 {
   "name": "senior-dev-skills",
   "owner": {
-    "name": "theSeniorDev"
+    "name": "Extrieve"
   },
+  "description": "Senior frontend review and active-recall study skills with JavaScript runtime fundamentals",
   "plugins": [
     {
       "name": "senior-dev-skills",
-      "source": {
-        "source": "github",
-        "repo": "the-senior-dev/senior-dev-skills"
-      },
-      "description": "Senior-level Claude Code skills by theSeniorDev"
+      "source": "./",
+      "description": "Senior frontend review and interview skills with JavaScript runtime fundamentals"
     }
   ]
 }

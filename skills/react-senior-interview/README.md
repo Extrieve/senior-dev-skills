@@ -2,52 +2,41 @@
 
 # react-senior-interview
 
-**Interview yourself. Find your gaps. Close them.**
+**Retrieve it. Explain it. Transfer it.**
 
-A 10-question multiple-choice React interview, run interactively inside Claude Code. Built by [TheSeniorDev](https://theseniordev.com/) — paired with [`react-senior-code-review`](../react-senior-code-review/).
+An adaptive senior frontend study skill covering React, JavaScript runtime
+fundamentals, TypeScript boundaries, browser behavior, performance, and patterns.
+It is built from [TheSeniorDev](https://theseniordev.com/)'s original interview
+skill and shares the review skill's self-contained principles catalog.
 
 <br clear="right" />
 
-## Install
+## Use
 
-This skill ships in the [`senior-dev-skills`](https://github.com/the-senior-dev/senior-dev-skills) repo and is **self-contained** — it carries its own copy of the rules catalog (`references/`, indexed by `principles.md`), so it installs and runs on its own.
-
-```bash
-npx skills@latest add the-senior-dev/senior-dev-skills
+```text
+/react-senior-interview                  # senior interview-mix diagnostic
+/react-senior-interview javascript       # JavaScript runtime diagnostic
+/react-senior-interview async            # Promise/cancellation drill
+/react-senior-interview implementation   # blank-editor fluency loop
+/react-senior-interview multiple-choice  # recognition-mode fallback
 ```
 
-Then in Claude Code:
+From the repository root, `node bin/install.js --codex` links this skill and the
+paired review skill into Codex. The upstream Claude target remains the installer
+default.
 
-```
-/react-senior-interview
-```
+The default is 10 active-recall questions. Answer with the exact result or
+decision, the governing rule, an optional trace, and confidence. Each response is
+scored 0–2. Missed principles enter a recovery queue; the final report separates
+original mastery from recovery and produces a reusable error ledger.
 
-Or jump straight to a focus area:
+Focused JavaScript sessions cover scheduling, closures and `this`, values,
+identity and mutation, collections, Promise chains, concurrency and cancellation,
+browser events, resource lifetime, modules and prototypes, and React transfer. Implementation sessions use
+an invariant-first, blank-editor, adversarial-test, clean-rewrite loop.
 
-```
-/react-senior-interview state
-/react-senior-interview performance
-/react-senior-interview patterns
-```
-
-## How it works
-
-1. **Pick scope** — broad (all 5 dimensions + patterns) or focused on one topic.
-2. **10 questions, 4 options each, mixed difficulty** — 3 junior, 4 mid, 3 senior. One principle per question. Plausible distractors.
-3. **Per-question feedback** — instant correct/incorrect + 2–3 sentence rationale citing the principle.
-4. **Final result** — score out of 10, band (junior → senior+), breakdown by dimension, recommended next steps linked to the source principles.
-
-Each question is grounded in this skill's [`references/`](./references) catalog (indexed by [`principles.md`](./principles.md)) — a synced copy of `react-senior-code-review`'s canonical rules. To change a rule, edit it in `react-senior-code-review/` and run `scripts/sync-references.sh`.
-
-## Topics
-
-- `broad` — default; 10 questions across all dimensions
-- `structure` — composition, seams, component length, readability
-- `state` — Rules of Hooks, derived state, server vs client, effects
-- `performance` — re-renders, memo discipline, Suspense, splitting
-- `types-forms-a11y` — boundary typing, RHF/Zod, semantic HTML, focus
-- `styling` — design tokens, inline-style, CSS-vs-JS animations
-- `patterns` — custom hook, compound, headless, HOC, render prop, state machine, etc.
+The canonical catalog lives under `../react-senior-code-review/`. Run
+`scripts/sync-references.sh` from the repository root after editing it.
 
 ## License
 
